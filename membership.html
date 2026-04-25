@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Fitness Studio - Membership</title>
+</head>
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="logo.png" alt="ABC Fitness Studio Logo">
+        </a>
+        <h1>ABC Fitness Studio</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Membership Options</h2>
+
+        <section>
+            <h3>Basic</h3>
+            <img src="Client2_IndividualKickboxing.png" alt="Kickboxing Membership">
+            <ul>
+                <li>Access to all group classes</li>
+                <li>Kickboxing sessions included</li>
+                <li>Locker room access</li>
+                <li>1 guest pass per month</li>
+            </ul>
+            <button onclick="handleSignup('Basic')">Join Now</button>
+        </section>
+
+        <section>
+            <h3>Yoga Plus</h3>
+            <img src="Client2_IndividualYoga.png" alt="Yoga Plus Membership">
+            <ul>
+                <li>All Basic benefits</li>
+                <li>Unlimited yoga classes</li>
+                <li>1 individual session per month</li>
+                <li>Priority class booking</li>
+            </ul>
+            <button onclick="handleSignup('Yoga Plus')">Join Now</button>
+        </section>
+
+        <section>
+            <h3>All Access</h3>
+            <img src="Client2_IndividualPilates.png" alt="All Access Membership">
+            <ul>
+                <li>All Yoga Plus benefits</li>
+                <li>Unlimited pilates classes</li>
+                <li>4 individual sessions per month</li>
+                <li>Free studio merchandise</li>
+            </ul>
+            <button onclick="handleSignup('All Access')">Join Now</button>
+        </section>
+
+        <section>
+            <h2>Studio Merchandise</h2>
+            <p>Show your ABC Fitness Studio pride with our branded gear.</p>
+
+            <div>
+                <img src="Client2_TeeShirt.png" alt="ABC Fitness Studio T-Shirt">
+                <p>Studio T-Shirt</p>
+            </div>
+            <div>
+                <img src="Client2_WaterBottle.png" alt="ABC Fitness Studio Water Bottle">
+                <p>Studio Water Bottle</p>
+            </div>
+            <div>
+                <img src="Client2_YogaMat.png" alt="ABC Fitness Studio Yoga Mat">
+                <p>Studio Yoga Mat</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Frequently Asked Questions</h2>
+            <h4>Can I try a class before joining?</h4>
+            <p>Yes! We offer a free trial class for all new visitors. Contact us to book your spot.</p>
+
+            <h4>Are there contracts?</h4>
+            <p>No long-term contracts. All memberships are month-to-month and can be cancelled anytime.</p>
+
+            <h4>Do you offer family memberships?</h4>
+            <p>Yes, family plans are available. Please contact us directly for pricing and details.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div>
+            <label for="subscribe-email">Subscribe to our newsletter:</label>
+            <input type="email" id="subscribe-email" placeholder="Enter your email">
+            <button onclick="handleSubscribe()">Subscribe</button>
+        </div>
+        <div>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">YouTube</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+        </nav>
+        <p>Mon-Fri 6am-9pm | Sat 9am-6pm | Sun Closed</p>
+    </footer>
+
+    <script>
+        function handleSignup(plan) {
+            alert('You selected the ' + plan + ' plan! Please visit us or contact us to complete your signup.');
+        }
+
+        function handleSubscribe() {
+            var email = document.getElementById('subscribe-email').value;
+            if (email) {
+                alert('Thank you for subscribing!');
+                document.getElementById('subscribe-email').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+    </script>
+
+</body>
+</html>

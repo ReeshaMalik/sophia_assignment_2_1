@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Fitness Studio - Gallery</title>
+</head>
+<body>
+
+    <header>
+        <a href="index.html">
+            <img src="logo.png" alt="ABC Fitness Studio Logo">
+        </a>
+        <h1>ABC Fitness Studio</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Gallery &amp; Shop</h2>
+
+        <button onclick="openCart()">View Cart</button>
+
+        <table border="1">
+            <tr>
+                <td>
+                    <img src="Client2_GroupYoga.png" alt="Group Yoga Class">
+                    <p><strong>Group Yoga</strong></p>
+                    <p>Guided group yoga for all levels.</p>
+                    <button onclick="addToCart('Group Yoga')">Add to Cart</button>
+                </td>
+                <td>
+                    <img src="Client2_GroupKickboxing.png" alt="Group Kickboxing Class">
+                    <p><strong>Group Kickboxing</strong></p>
+                    <p>High-energy group kickboxing sessions.</p>
+                    <button onclick="addToCart('Group Kickboxing')">Add to Cart</button>
+                </td>
+                <td>
+                    <img src="Client2_GroupPilates.png" alt="Group Pilates Class">
+                    <p><strong>Group Pilates</strong></p>
+                    <p>Core-strengthening group pilates.</p>
+                    <button onclick="addToCart('Group Pilates')">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="Client2_IndividualYoga.png" alt="Individual Yoga Session">
+                    <p><strong>Individual Yoga</strong></p>
+                    <p>One-on-one yoga tailored to you.</p>
+                    <button onclick="addToCart('Individual Yoga')">Add to Cart</button>
+                </td>
+                <td>
+                    <img src="Client2_IndividualKickboxing.png" alt="Individual Kickboxing Session">
+                    <p><strong>Individual Kickboxing</strong></p>
+                    <p>Personal kickboxing training.</p>
+                    <button onclick="addToCart('Individual Kickboxing')">Add to Cart</button>
+                </td>
+                <td>
+                    <img src="Client2_IndividualPilates.png" alt="Individual Pilates Session">
+                    <p><strong>Individual Pilates</strong></p>
+                    <p>Personalised pilates sessions.</p>
+                    <button onclick="addToCart('Individual Pilates')">Add to Cart</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="Client2_TeeShirt.png" alt="ABC Fitness Studio T-Shirt">
+                    <p><strong>Studio T-Shirt</strong></p>
+                    <p>Official ABC Fitness Studio tee.</p>
+                    <button onclick="addToCart('Studio T-Shirt')">Add to Cart</button>
+                </td>
+                <td>
+                    <img src="Client2_WaterBottle.png" alt="ABC Fitness Studio Water Bottle">
+                    <p><strong>Water Bottle</strong></p>
+                    <p>Stay hydrated with our branded bottle.</p>
+                    <button onclick="addToCart('Water Bottle')">Add to Cart</button>
+                </td>
+                <td>
+                    <img src="Client2_YogaMat.png" alt="ABC Fitness Studio Yoga Mat">
+                    <p><strong>Yoga Mat</strong></p>
+                    <p>Premium non-slip studio yoga mat.</p>
+                    <button onclick="addToCart('Yoga Mat')">Add to Cart</button>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Shopping Cart Modal -->
+        <div id="cartModal" style="display:none;">
+            <div>
+                <button onclick="closeCart()">&#10005;</button>
+                <h3>Your Cart</h3>
+                <ul id="cartItems"></ul>
+                <button onclick="processOrder()">Process Order</button>
+                <button onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div>
+            <label for="subscribe-email">Subscribe to our newsletter:</label>
+            <input type="email" id="subscribe-email" placeholder="Enter your email">
+            <button onclick="handleSubscribe()">Subscribe</button>
+        </div>
+        <div>
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">YouTube</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+            </ul>
+        </nav>
+        <p>Mon-Fri 6am-9pm | Sat 9am-6pm | Sun Closed</p>
+    </footer>
+
+    <script>
+        function addToCart(item) {
+            var cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+            cart.push(item);
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            alert(item + ' added to cart!');
+        }
+
+        function openCart() {
+            var cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+            var list = document.getElementById('cartItems');
+            list.innerHTML = '';
+            if (cart.length === 0) {
+                list.innerHTML = '<li>Your cart is empty.</li>';
+            } else {
+                cart.forEach(function(item) {
+                    var li = document.createElement('li');
+                    li.textContent = item;
+                    list.appendChild(li);
+                });
+            }
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function clearCart() {
+            sessionStorage.removeItem('cart');
+            alert('Cart is cleared!');
+            closeCart();
+        }
+
+        function processOrder() {
+            sessionStorage.removeItem('cart');
+            alert('Thank you for your order!');
+            closeCart();
+        }
+
+        function handleSubscribe() {
+            var email = document.getElementById('subscribe-email').value;
+            if (email) {
+                alert('Thank you for subscribing!');
+                document.getElementById('subscribe-email').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+    </script>
+
+</body>
+</html>
